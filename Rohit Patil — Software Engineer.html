@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Patil — Software Engineer</title>
+<meta name="claude:search" content="A personal developer portfolio website with an ASCII-art portrait, a recruiter and engineer toggle, skills, a journey timeline, a projects table, a GitHub activity grid with googly eyes, a resume banner and a contact form. Bold black-and-white editorial type with purple italic serif accents. Also known as a personal site, portfolio or resume website.">
+<meta name="description" content="Rohit Patil: software engineer working on distributed systems, backend Python and agentic AI. M.S. Computer Science, RIT.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237B5CF0'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:#ffffff}
+a{color:#111111}a:hover{color:#5B3FD6}
+section[id]{scroll-margin-top:16px}
+.work-t tbody tr:last-child td,.work-t tbody tr:last-child th{border-bottom:0}
+.mode-btn{background:#ffffff;color:#111111}
+.mode-btn[aria-pressed="true"]{background:#111111;color:#ffffff}
+.pupil{position:relative;width:84px;height:84px;border-radius:50%;background:#111111;transition:transform .08s linear}
+.cell{display:block;width:14px;height:14px;border-radius:3px}
+:focus-visible{outline:3px solid #7B5CF0;outline-offset:3px}
+@media (max-width:720px){
+  header,section[id],section>div{padding-left:20px!important;padding-right:20px!important}
+  #panel-hiring>section,#panel-engineer>section{padding-left:20px!important;padding-right:20px!important}
+  #top{padding-top:16px!important;padding-bottom:64px!important}
+  .ascii{font-size:min(6px,calc((100vw - 40px) / 72))!important}
+  h2{font-size:40px!important}
+  #resume span[style*="64px"]{font-size:44px!important}
+  #panel-hiring>section>div,#panel-engineer>section>div{padding:28px!important}
+  #resume>div{padding:32px!important}
+  .eye{width:84px!important;height:84px!important}
+  .pupil{width:46px;height:46px}
+  .pupil span{width:8px!important;height:8px!important;top:8px!important;right:10px!important}
+  #eyes{right:16px!important;bottom:-44px!important}
+  .work-t{min-width:0!important}
+  .work-t thead{display:none}
+  .work-t,.work-t tbody,.work-t tr,.work-t td,.work-t th{display:block;width:auto!important}
+  .work-t td,.work-t th{border-bottom:0!important;padding:4px 24px!important}
+  .work-t tr{padding:20px 0;border-bottom:1px solid #d4d4d4}
+  .work-t tr:last-child{border-bottom:0}
+  #work>div{padding-left:0!important;padding-right:0!important}
+}
+@media (orientation:landscape) and (min-width:640px){
+  #top{flex-direction:row!important;justify-content:center;gap:clamp(32px,6vw,96px)!important;text-align:left!important;padding-bottom:64px!important}
+  .ascii{font-size:min(6px,calc((100vh - 120px) / 95))!important}
+  .hero-text{align-items:flex-start!important;max-width:640px}
+  .hero-btns{justify-content:flex-start!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pupil{transition:none}}
+</style>
+</head>
+<body>
+<div class="page" style="font-family: 'Bricolage Grotesque', sans-serif; color: #111111; background: #ffffff; min-height: 100vh; overflow-x: hidden">
+  <header style="max-width: 1344px; margin: 0 auto; padding: 14px 48px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+    <a href="#top" style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 32px; line-height: 1; text-decoration: none; color: #7B5CF0">Rohit</a>
+    <nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">
+      <a href="#work" style="text-decoration: none">Work</a>
+      <a href="#skills" style="text-decoration: none">Skills</a>
+      <a href="#journey" style="text-decoration: none">Journey</a>
+      <a href="#resume" style="text-decoration: none">Resume</a>
+    </nav>
+    <a href="#contact" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 2px solid #111111; border-radius: 999px; text-decoration: none; font-weight: 600; letter-spacing: 0.08em; font-size: 14px">LET’S TALK ↗</a>
+  </header>
+
+  <section id="top" style="max-width: 1344px; margin: 0 auto; padding: 24px 48px 96px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center">
+    <pre class="ascii" role="img" aria-label="ASCII portrait of Rohit" style="margin: 0; text-align: left; white-space: pre; font-family: 'JetBrains Mono', monospace; font-size: 6px; line-height: 1; letter-spacing: 0; font-weight: 700; color: #111111">                                                     :  .....:--=+=--==---:.
+                                                    ::..:----==+++++===+++*====.:-
+                                           =-+=-=  ---=++*+*+***+---:+**####*##**++=:
+                                     .:-+*%#+**=*++**+++-+*++++++**++=+**#%%%###%##*+*+:
+                                   --:=+===*#####*#*++**+**#####****##+=++**###*++**##+++:
+                                 :-:=+=-=+**#%%#**####*****#******#*##*##****####****##*++=
+                                -*+#####*##%%%#+++**%%%#**###%%#+*#*###%%%%%%#####******=+*+.
+                             .:-+**%%%**#%@%#+==*###***#*####%###*#***+*##%%#%#########*#*+*+.
+                             :.:*##%#***%%%*+*#**+++++++*####%%#*****#*++*#%%%%#******####*+==:
+                       -++**+++#%%##***#%%##**++*++*#%##*####%%%#%##***##**#%%%%%%######%%#*+-:.
+                    :=##*++*++#@@@#***#%%%%%###**#%@%##*+###%%%%%##*###++#***%%###%@#####%%%#+=--
+                   :*##**#**+##@%%*##*%%@@%*+###**#%#*+**##%%%%#****++*#*+***#%%%**#@###%%@%%##**=.
+                  -*#%%###*++#%#%#**#+%@@@#*%#*%*#%%*+**###%%%%%%@%%%#%%%##*#####**+*####%%%%%%##*+:
+                 -*#%#%%%##==####*#*#*%@@%#%###++#%*+*##***###%@%@@%%%#@%%%%*%%%%###**%@#%%%%%#%#**+.
+               .+*#*%@@%#%#+-+#*#*#*%##@@@%%%##*+##%*+=****#*===*#@@@@%%%%%@##%@@%#*+*#@%%%##%%%###*-
+              :+**#%%#++%%#+**#*%%**###%@@@@%##**#%#++++++++++*#***%%@@%%%@@%%%%%%#%%#####%%%#####**=-
+             :***#%%#=-=+@%@@%##%%**###@%%@@@@#+*#%#####***###***###%%%%@@%%%%%%%%%#****+++*##%%%##**+:
+            -+#+#%**#**++*%%%%%%#@#*++%#@%%@%#**##%%%%#*#%%####******#%%%%%%%%%#%%@%%%#########%%%%%#+=.
+           =##**%%--##@%***%@%%%%%%#==*%%@%%@%%%%%#####***#@@@@@%#**+%%#%%%%%@%%%##%%%%**#%##%%##%%%%#*+=
+        ===#%#=%@#++*%%@%#=+@@%%%%##*+*%%%@%@@%%@%%#*#%@%*##%%%@@%%*=++*#%%%%%%%#%###%%%###*#%%%%#*%%%#+*=.
+       +-=#%#=*%@@*#+#%@@%#++%@%%%#*%#*#%#@@%@%%%@@@%#%#%@+#%@@%@%#+-+**=++%%#%%@@%%%##%#####*####%**%##**+:
+      :.++%%#=#%@@###*%%@%%#**%@%%######%#%@@@@%@@%@@#%*#%##%@@%@@*%#+:=#++=###%#*@@%####%##%#**#####*##%##+.
+       +=#%%#+#%@@%%#*%%%%%@#**%@%%%%%*%%*%%%%%#%@%@@%#**%##%@@@#@%*@#%+:+#*=%%##**#@@%%%##*###%#*#%%%##%%##*=
+      -=*##@#**#%@@##*#%@@%%@%#%#%%%#******%%###%%%#%%#%*%#*%@@%@#@*%@#%*=*%##%%#**#%@@@@%#**###*##*#%%##*#**#:
+      +=##%%#%*#%@@#%#%#%@@%%%#++*%@@%#*+++#%#*###+*%%#%#%%#%%@@%%#%#@@@%#=*#%%%%#*%##%%@@@%#####*+*#%%@####%#-
+     :*=*#%#%%*##%@%#%%%#%%#*-    -=##%@%*==++*******#%*%%%%%@%@@%@%%@@@@@###%%@%###%##*#%@@%%%##**+#%@%%***##%:
+     =*+#%##@@+###@@#@%%#=-:       .=.:-=+=--=----+++*###%%%@@@%@@@@%@@@@@@%#%%##%@%@@%%*#@@%%%%#**#*%%%%#*####%:
+   ..+*+###%@@*%##%@%@%#+=.         - .....-=::::-::-+###%%#@@@@@@@@%%@@@@@%###%%@@@%%%#*##@@@%####*##@%#######%*
+   :*%#+#*#%@@##%%%%%#=.            :::----:::::::::::=#%*%%%@@@@@@@@@%%%%%#%%%#%@%%%%###%##%@@%%#*%#*#%####%%%%#
+  :#%%#***#@@@%%%%*+-.        .        . ...::::.::::..-*%*%%@@@@@@@@@#%#%#%%%%%@%%%%#+#@@#######*#*##*###%%%%##=
+  =##@%%+#*%@@@%#++:               .......::::-::.::-::.:=@%%@@@@@@@@@@%%#%@@%%@%%%%#+#@%#%%#%#%%##+++***%@%%@@#*
+  +#*#%%##*%@@@%%-:.       . ..........:.:::::---:::-::::-+%@%@@@@@@@@@@@%%%%*#%%%%*+#%%%#%%%%@@@@%%#++**%@@%%@%#
+  +*#%%@%###%@@%*.       .............::::::::---:::--:::-=**##@%@@@@@@@%%###**#%#*#@%%#*##%@%%@@@@%%%*=*#%@%%@@%
+  =**#%%@@%%%@@%-:       .............::::::----:::::::---=-*++#*%@@@@@@@%%###%%%%%%%#**#%%@@@@@@@@@%*++*%%%%%##+
+  -**#%@@@@@%%@%-.   .. ................::::::----::::----=--*=-+=+#%@@@@@%@@@%###*++#%%%#%@@@@%@@%%#++#%@@%#%=+:
+  :+#%%@@@@@@@%*:   ....................::::::---:::::::------++-=--+%%#@@@@@%%#****##%#%%%%%%@@@@%%%++%%@@@##= .
+  .=*%@%@@@@@@%=..    ..................::::::::---:::::-----::-+-===+%%#%%%@@@%%%##%%%@%%%%%%@@%@%##+*%@@@%%+#.
+  :+*%%%%%@@@%%+       ...................:::::----:::-:::::-::..==--==*%%%%###%%%%%%%%%%%%#%%%@@%%#%*%%@@%%%**=
+  -+*#*%##%@@%*#=.      ... .....     . .....:::-----::::::::.:...:=+=::=*%%@%%##**#***+**%*#%#%@%%%%*%%@@%%%#*+
+ ==+**%*##*%@#+.:          ........      ....:::::----:::::... .......:-=+**#%%@@##***+**#*****%%%%%#%%@@@@%%#*:
+:=++++%##%##@#*  .       .:.....::.:........-:::::---:::::....    .  ...::-++++++*######+==++-#%%%%%*%%@%@@%%#+
+=+**++#@@%##%%+        -=++++++++=---::--:::---::----:::::::.. .......::--=-=======++++***+=:.#%@@###%%%%@@%%*
+=*###+#@@@%##%=     .=#%%%%####%%%#*+=====--=--::--=-----:::::::--:::--++**+*****+++====-::-=-#%%%*##%@%@@@@%*
++*#%@##%@@@#*#=   :#%#*#%%%%%%@@@@@@@@@%####*=----===------:::-=++++=++*##%%%%@%%%%%##=-:. . .%%##%@%@@%@@@%**
+=#*#@%#%@@@@+*=  +@%#######%@@@@@@@@@@@@@@@%**+==-==---------=+***###%%%%@@@@@@@@@@@@@@*..:: +%%%#%@%@@%@@@#%*
++###%%#%@@@@: . +%%***===--=-=*#%@@@@@@@@@@@%*++====-=--=====+#%%@@@@@@@@@@@@@@@@@@@@@@@%==:=%+#%#@@@@%%@@%%@-
++*%#%%##@@@@   :#%%*=:::.::::-===+*#%%%@@@@@@%#*++=--=-=++=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@%+#=::%%#@@@@@@@@%@%
+=*#%#%%%@@@%   -**=-:::-+++==++**##%%#****#####*+=---==++***%@@@@@@@@@@@%%%#*++**##%@@@@@@@+  :%%%@@@@@@@@%@=
+ +**+#%@@@@+   -++-:-+#+-=*#%@%@@@@@%%%%#***+++---::--=+**##%%%%###**####****+======+#%@@@@*   #@%@@@@@@@%%*
+  =*=*%@@@@-   :====*#=*@@+.=@*@%@@@%%%%%#**+=-.   .:-=+***#####**#%*+---==+++*###+===*#%@@=.  #%@@@@%%%%#%
+   #=*#@@%@.  .---=++#@@%+: .@@@@%@@+-*%%#*+=::.    .-=++*##%###%%*=+*%%@@@@@@%#++##+==+*%#-   %@@@@@@@%@%#
+    :+*@@@%    .::-====+==-=--*#####**#%#%#*-::.    .:-=+*#%%##%%%%%++##@%@@@=-#@%*+%*++***:   %@@@%%%@@@@=
+    :+*#@@#    ..:-------:...--+++++**#*##*+-:.     .:-=+*#%#%%@@%#- .@@@%@@@-  =@@%##**+**:.  %@@%##=@@@@
+    .=*#@@+     ...::-----:---====++******=-::.     .:-=++##%%%@@%%*=-=#%@@%*:-+%@@@@%#***+-.  @@@%%%=@@@-
+     -+#@@-         ..:-=++++++****#***+=-:.:.      .-==++**#%%%%#*++==-==+++****#######**=-...@@@%%#=@@*
+     .-*%@:       .   .:--=++++++++++=-:.......     .-==++++***##%#*++++=+++*************+=-:.:@@@%%*=@+
+      -= %.   . ...   .:---==+====--:..........     :-==+++++**+**####*********##%%#*++====-::-@@%%#+:
+         %.. ..........::::-------::..........      .:==++++++++++++***####%%%%%#*+=--------::=@**%*-
+         * ......... .......::::::............     ..:-==+++++++==============--:::::-------::+%+**=
+        -*.........     ......:.::...........      ..:--===+++++====--:::::......:::----------*  *=
+        -*....:...        .....:::::::::::::.      .:::--===+*+++===-::...........::----===---*=
+         *:.::......     ....::::----=--:...       ..:----==++***+==-::....   ....:-------==--#=
+         *=::::......    ..::::--=====-.           .::-----====+#*+==-::...   ..:::-==---=====#*
+         *+:::.:.........::::--===++=-     ...... .:::-----=-:::-#*++=--:.......:::-----======#+
+       :=**-:::..:.....:::::--=++*+=--  ..:-==::...::----==--::::+*++++=-:.:.:::::---==-======@-.
+       .=**=-::..:..::::::--==++*+-:..--+#%%@@%+-::----=+%@%#+-::+*+++++=-::..:::---=---=====+@+
+        -**+==:::::::::::--=++*+=::...::=+*#*+=-==-=++*####%#%#++*++++*++=--::::--===========*%+
+        =**++==-::::::::--==+*+---:-----=+**###++++++##%%@@%%%%#*++++++++==-::::--======-====#%*:
+         *++=++=-::::::--=+**+==+===++==+***##%%@%#**%#@@@@@@@%%####***#**+-::::--==========*%@*:
+         +++=+===:::::--=+**+**=#++*=+*++***#%%%@@@%%%%%%@@@%%%%%%%%%%#%%%#+=::---===--==++*#%#-.
+         -++===+=--::---==++*+**##**+++**++##%%%@@@%%%%%%%%%%%%%%%@@%%@@@@@#*=----==--=+****%%#-
+         -*+-==+===-:::--=**#**#+*++*=++++*##**#%@@@@@@@%%%%%%####%%%%@%%@@@%+-----====+####%%-
+          ++-==+===-::::-=**#*****++=-==--::::...:+***+-:--+*#####%##%%%%%%@@#=---===+++#####*.
+          -+===++--=:::::-****###*==-==============--++==++=====++*#+#%%%@@@@*=--==+++**##*##=
+           ++=+=+===:.:::-=*####%%%##***#****+=+++++*******######*#%@@@@@@@@#=---==++*#*##*#*.
+            +*==+-==:::-::=***##*=:-=:.:.:-:=+***####*****#*++++#%#**##%@@@*+:=--==+*#*#*#*%-
+            =*+=+===-:-:--=++***=.  .:::.. . ....::.:...:---==++====+*##@@%--:==++=**###**#=
+            .+*=====--::--:=**#+=-..  .::::::::::::.::::-======--=+***##%%*----=*+#*+*#++#*.
+              *++====-:-::-=+**++=-:... ..:------------===+=--:-=+++***#%%+=-=+=+*****#*##.
+               **++==------++======---::.....:---=---::-------=+********#**++=+*#******%*
+                ***++=-==-++++=====-=+------=-=-=====+=====+**#*#***#%#*#*+*++********#*.
+                 *#+++=====+==+=====++++*******#%########*#####*+*****#****+*#***++**%+.
+                  +#+++=+++++==-=+++===**#*#%%%%%%%%%%@%%%%#***+******##++****+***+*%+.
+                  .+%*****+==---====---+++*+*###%@%@%%###*+++*+++++=*###*****#****#*.
+                    =%#***++++==-==--:----==*+*##%@%%#####+++++==++*+*+*********##-
+                     :*%*##**+---=--.:::-:--==-+**#%#****=++=====+++++**###**#%#
+                     ..-#%##*+-=+--::::..:-:=:=-==-+*+-+*===-*+*=++=**###*#*%%+.
+                       ..=#%**++=--:-::::.-=--++=-==**==+*+==+**#++++*%##%%%*=-.
+                        ..-+%%#*++=:-:::=-=-=+=*+=*=**+++**==+**+*+**###%#+=---.
+                          ..:+@%#+===----++-=+=****+*+*+#****+***+*%%@@#+=-----
+                             .:##%*+++======+**####*+**+*#+##*#**#%@%*====-=-
+                               ..*%%#***++**=***#%%*###%*#*##%##%%#+---=--
+                                  :=#%%%%#%##%%%%%%%%%######%%%%*=--=--
+                                     .-++#%%%@@@@@@@@@@%%%%%#*+-====
+                                          :--=+++++++++++======</pre>
+    <div class="hero-text" style="display: flex; flex-direction: column; align-items: center; gap: 32px">
+    <h1 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Hi! I’m <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em; color: #7B5CF0">Rohit.</span> <span style="white-space: nowrap">And you?</span></h1>
+    <div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+      <button type="button" class="mode-btn" id="btn-hiring" aria-pressed="true" style="min-height: 52px; padding: 0 30px; border-radius: 999px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer; border: 2px solid #111111">I’m hiring</button>
+      <button type="button" class="mode-btn" id="btn-engineer" aria-pressed="false" style="min-height: 52px; padding: 0 30px; border-radius: 999px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer; border: 2px solid #111111">I’m an engineer</button>
+    </div>
+    </div>
+  </section>
+
+  <div id="panel-hiring">
+    <section style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px">
+      <div style="border: 2px solid #111111; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; text-align: left">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">$ whoami --for-recruiters</span>
+          <h2 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">New-grad Agentic AI &amp; Software Engineer</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #333333">M.S. Computer Science, RIT (3.92 GPA) with ~2.7 years shipping production code as a Salesforce Developer.</p>
+        </div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.5">
+          <li>→ Open to: Software Developer or similar roles</li>
+          <li>→ Work authorization: STEM OPT</li>
+          <li>→ Available immediately</li>
+        </ul>
+        <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">RPatil_Resume.pdf · updated 12th November 2026</span>
+          <a href="RPatil_Resume.pdf" download style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #7B5CF0; color: #ffffff; border-radius: 999px; text-decoration: none; font-weight: 700; letter-spacing: 0.08em; font-size: 15px">DOWNLOAD RESUME ↓</a>
+          <a href="#contact" style="font-size: 16px; font-weight: 600">Book a quick call →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="panel-engineer" hidden>
+    <section style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px">
+      <div style="background: #161616; color: #e8e8e8; border-radius: 28px; padding: 40px 48px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9; text-align: left">
+        <div style="color: #8a8a8a">$ git clone github.com/P0W3R97 &amp;&amp; cd ./interesting-bits</div>
+        <div>Durable agent runtime — idempotent steps, crash recovery, replay.</div>
+        <div>Raft session service — leader election + log replication, led the team.</div>
+        <div>CRDTs &amp; vector clocks — conflict-free state across replicas.</div>
+        <!-- <div style="color: #c4b5fd">$ open ./architecture-notes   # [LINK TO WRITE-UPS]</div> -->
+      </div>
+    </section>
+  </div>
+
+
+
+  <section id="skills" style="max-width: 1344px; margin: 0 auto; padding: 40px 48px 120px; display: flex; flex-direction: column; gap: 32px">
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">WHAT I <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em; color: #7B5CF0">work</span> WITH</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 22px; font-weight: 600">
+      <span style="padding: 12px 24px; border-radius: 999px; background: #111111; color: #ffffff">Python</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">FastAPI</span>
+      <span style="padding: 12px 24px; border-radius: 999px; background: #7B5CF0; color: #ffffff">Agents &amp; RAG</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">Evals &amp; observability</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">Raft</span>
+      <span style="padding: 12px 24px; border-radius: 999px; background: #111111; color: #ffffff">CRDTs</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">Vector clocks</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">TypeScript</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">React</span>
+      <span style="padding: 12px 24px; border-radius: 999px; background: #EDE9FE">Node.js</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">C#</span>
+      <span style="padding: 12px 24px; border-radius: 999px; border: 2px solid #111111">Salesforce</span>
+      <span style="padding: 12px 24px; border-radius: 999px; background: #111111; color: #ffffff">Big data analytics</span>
+    </div>
+  </section>
+
+  <section id="journey" style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px; display: flex; flex-direction: column; gap: 40px">
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">THE <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em; color: #7B5CF0">journey</span></h2>
+    <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; border-top: 2px solid #111111">
+      <li style="padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">2021 · Pune</span><strong style="font-size: 24px; line-height: 1.15">B.E. Computer Engineering</strong><span style="font-size: 16px; line-height: 1.55; color: #333333">Savitribai Phule Pune University.</span></li>
+      <li style="padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">2021–2024 · Gurgaon</span><strong style="font-size: 24px; line-height: 1.15">Salesforce Developer, Lirik Infotech</strong><span style="font-size: 16px; line-height: 1.55; color: #333333">~2.7 years. Scoped features with clients and led new-hire knowledge transfer.</span></li>
+      <li style="padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">2024–2026 · Rochester</span><strong style="font-size: 24px; line-height: 1.15">M.S. Computer Science, RIT</strong><span style="font-size: 16px; line-height: 1.55; color: #333333">3.92 GPA, plus an Advanced Certificate in Big Data Analytics.</span></li>
+      <li style="padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7B5CF0">Now</span><strong style="font-size: 24px; line-height: 1.15">Building durable agents</strong><span style="font-size: 16px; line-height: 1.55; color: #333333">Looking for a new-grad Agentic AI or software engineering role.</span></li>
+    </ol>
+  </section>
+
+  <section id="work" style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px; display: flex; flex-direction: column; gap: 32px">
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">SELECTED <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em; color: #7B5CF0">work</span></h2>
+    <div style="overflow-x: auto">
+      <table class="work-t" style="width: 100%; min-width: 880px; border: 2px solid #111111; border-radius: 28px; border-collapse: separate; border-spacing: 0; overflow: clip">
+        <thead>
+          <tr>
+            <th scope="col" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #595959; text-align: left; padding: 18px 24px; border-bottom: 2px solid #111111; background: #F5F3FF; width: 6%">#</th>
+            <th scope="col" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #595959; text-align: left; padding: 18px 24px; border-bottom: 2px solid #111111; background: #F5F3FF; width: 24%">Project</th>
+            <th scope="col" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #595959; text-align: left; padding: 18px 24px; border-bottom: 2px solid #111111; background: #F5F3FF; width: 40%">What it does</th>
+            <th scope="col" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #595959; text-align: left; padding: 18px 24px; border-bottom: 2px solid #111111; background: #F5F3FF; width: 18%">Stack</th>
+            <th scope="col" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #595959; text-align: left; padding: 18px 24px; border-bottom: 2px solid #111111; background: #F5F3FF; width: 12%">Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">01</td>
+            <th scope="row" style="text-align: left; vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-weight: 400"><a href="#work" style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; text-transform: uppercase; text-decoration: none">Durable Agent Runtime ↗</a></th>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-size: 20px; line-height: 1.5; font-weight: 500; color: #111111">Agent steps that checkpoint, survive crashes and replay without running side effects twice.</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #5B3FD6">python · idempotency · crash recovery</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">Solo · active</td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">02</td>
+            <th scope="row" style="text-align: left; vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-weight: 400"><a href="#work" style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; text-transform: uppercase; text-decoration: none">Clinical Medication Assistant ↗</a></th>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-size: 20px; line-height: 1.5; font-weight: 500; color: #111111">An agentic assistant over openFDA data, with RAG, orchestration, evals and observability.</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #5B3FD6">python · fastapi · rag · evals</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">Solo</td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">03</td>
+            <th scope="row" style="text-align: left; vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-weight: 400"><a href="#work" style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; text-transform: uppercase; text-decoration: none">Raft Session Service ↗</a></th>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-size: 20px; line-height: 1.5; font-weight: 500; color: #111111">A replicated session store on Raft: leader election, log replication and recovery.</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #5B3FD6">raft · replication · consensus</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">Team lead</td>
+          </tr>
+          <tr>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">04</td>
+            <th scope="row" style="text-align: left; vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-weight: 400"><a href="#work" style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; text-transform: uppercase; text-decoration: none">Streaming Chat App ↗</a></th>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-size: 20px; line-height: 1.5; font-weight: 500; color: #111111">LLM tokens streamed over server-sent events from Node/Express into a React UI.</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #5B3FD6">react · typescript · node · sse</td>
+            <td style="vertical-align: top; padding: 28px 24px; border-bottom: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">Solo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section id="activity" style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px; display: flex; flex-direction: column; gap: 40px">
+    <div style="position: relative; background: #161616; color: #ffffff; border-radius: 28px; padding: 36px 40px 48px; box-shadow: 0 30px 60px rgba(0,0,0,0.18)">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; letter-spacing: 0.14em; color: #a3a3a3; font-weight: 600">GITHUB ACTIVITY · P0W3R97</span>
+          <span id="gh-total" style="font-size: 26px; font-weight: 600">Loading contributions…</span>
+        </div>
+        <a href="https://github.com/P0W3R97" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a3a3a3; border: 1px solid #333333; border-radius: 999px; padding: 8px 14px; color: #a3a3a3; text-decoration: none">@P0W3R97 ↗</a>
+      </div>
+      <div style="margin-top: 28px; overflow-x: auto">
+        <div style="display: flex; gap: 4px; width: max-content">
+          <div id="activity-grid" role="img" aria-label="GitHub contribution grid, loading" style="display: flex; gap: 4px"></div>
+        </div>
+      </div>
+      <div id="eyes" aria-hidden="true" style="position: absolute; right: 56px; bottom: -70px; display: flex; gap: 14px">
+        <div class="eye" style="width: 150px; height: 150px; border-radius: 50%; background: #ffffff; border: 2px solid #d4d4d4; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15)"><div class="pupil"><span style="position: absolute; top: 14px; right: 18px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff"></span></div></div>
+        <div class="eye" style="width: 150px; height: 150px; border-radius: 50%; background: #ffffff; border: 2px solid #d4d4d4; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15)"><div class="pupil"><span style="position: absolute; top: 14px; right: 18px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume" style="max-width: 1344px; margin: 0 auto; padding: 0 48px 120px">
+    <div style="background: #7B5CF0; color: #ffffff; border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">MASTER <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em">resume</span></span>
+        <span style="font-size: 17px; color: #F3F0FF">Every role, project and result in one PDF · updated 12th November 2026</span>
+      </div>
+      <a href="RPatil_Resume.pdf" download style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #ffffff; color: #111111; text-decoration: none; font-weight: 700; letter-spacing: 0.08em; font-size: 15px">DOWNLOAD PDF ↓</a>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top: 2px solid #111111">
+    <div style="max-width: 1344px; margin: 0 auto; padding: 96px 48px; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center">
+      <h2 style="margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05">LET’S BUILD <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.05em; color: #7B5CF0">something</span> TOGETHER</h2>
+      <a href="mailto:rohit.patil211297@gmail.com" style="font-size: 28px; font-weight: 600">rohit.patil211297@gmail.com</a>
+      <form id="contact-form" style="width: 100%; max-width: 760px; display: flex; flex-wrap: wrap; gap: 12px">
+        <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">NAME<input type="text" name="name" required autocomplete="name" style="min-height: 52px; border: 2px solid #111111; border-radius: 999px; padding: 0 20px; font-size: 16px; font-family: inherit"></label>
+        <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">EMAIL<input type="email" name="email" required autocomplete="email" style="min-height: 52px; border: 2px solid #111111; border-radius: 999px; padding: 0 20px; font-size: 16px; font-family: inherit"></label>
+        <button type="submit" style="flex: 0 0 auto; align-self: flex-end; min-height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: #111111; color: #ffffff; font-weight: 700; letter-spacing: 0.08em; font-size: 15px; font-family: inherit; cursor: pointer">SAY HELLO ↗</button>
+      </form>
+      <p id="form-status" role="status" style="margin: 0; min-height: 1.4em; font-size: 15px; color: #595959"></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em">
+        <a href="https://github.com/P0W3R97">GITHUB</a>
+        <a href="https://www.linkedin.com/in/rohit-patil-a80596195/">LINKEDIN</a>
+        <a href="RPatil_Resume.pdf" download>RESUME</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  // Hiring / engineer toggle
+  var btnH = document.getElementById('btn-hiring');
+  var btnE = document.getElementById('btn-engineer');
+  var panH = document.getElementById('panel-hiring');
+  var panE = document.getElementById('panel-engineer');
+  function setMode(hiring) {
+    btnH.setAttribute('aria-pressed', String(hiring));
+    btnE.setAttribute('aria-pressed', String(!hiring));
+    panH.hidden = !hiring;
+    panE.hidden = hiring;
+  }
+  btnH.addEventListener('click', function () { setMode(true); });
+  btnE.addEventListener('click', function () { setMode(false); });
+
+  // Activity grid: live GitHub contributions, fetched on every page load
+  var GH_USER = 'P0W3R97';
+  var year = new Date().getFullYear();
+  var shades = ['#262626', '#14532d', '#15803d', '#22c55e', '#86efac'];
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var grid = document.getElementById('activity-grid');
+  var totalEl = document.getElementById('gh-total');
+
+  // days: [{date, count, level}] or null for padding; columns are weeks, Sunday first
+  function drawGrid(days) {
+    grid.textContent = '';
+    for (var w = 0; w * 7 < days.length; w++) {
+      var col = document.createElement('div');
+      col.style.cssText = 'display:flex;flex-direction:column;gap:4px';
+      for (var d = 0; d < 7; d++) {
+        var day = days[w * 7 + d];
+        var cell = document.createElement('span');
+        cell.className = 'cell';
+        if (day === null) {
+          cell.style.visibility = 'hidden';
+        } else if (day) {
+          cell.style.background = shades[day.level] || shades[0];
+          if (day.date) {
+            var p = day.date.split('-');
+            cell.title = day.count + (day.count === 1 ? ' contribution' : ' contributions') +
+              ' on ' + months[+p[1] - 1] + ' ' + (+p[2]);
+          }
+        } else {
+          cell.style.background = shades[0];
+        }
+        col.appendChild(cell);
+      }
+      grid.appendChild(col);
+    }
+  }
+
+  function showFallback() {
+    var empty = [];
+    for (var i = 0; i < 53 * 7; i++) empty.push({ level: 0 });
+    drawGrid(empty);
+    totalEl.innerHTML = '<a href="https://github.com/' + GH_USER +
+      '" style="color: inherit">See activity on GitHub ↗</a>';
+    grid.setAttribute('aria-label', 'GitHub contribution grid unavailable');
+  }
+
+  var ctrl = 'AbortController' in window ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+  fetch('https://github-contributions-api.jogruber.de/v4/' + GH_USER + '?y=' + year,
+        { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+    .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function (data) {
+      clearTimeout(timer);
+      var list = data.contributions || [];
+      if (!list.length) throw new Error('empty');
+      var first = new Date(list[0].date + 'T00:00:00Z').getUTCDay();
+      var days = [];
+      for (var i = 0; i < first; i++) days.push(null);
+      days = days.concat(list);
+      drawGrid(days);
+      var total = (data.total && data.total[year]) || 0;
+      totalEl.textContent = total + (total === 1 ? ' contribution in ' : ' contributions in ') + year;
+      grid.setAttribute('aria-label', 'GitHub contributions in ' + year + ': ' + total + ' total');
+    })
+    .catch(function () { clearTimeout(timer); showFallback(); });
+
+  // Googly eyes follow the pointer (one update per animation frame)
+  var eyes = document.getElementById('eyes');
+  var pupils = document.querySelectorAll('.pupil');
+  var pending = false, px = 0, py = 0;
+  function look() {
+    pending = false;
+    var box = eyes.getBoundingClientRect();
+    var dx = px - (box.left + box.width / 2);
+    var dy = py - (box.top + box.height / 2);
+    var len = Math.hypot(dx, dy) || 1;
+    var reach = (box.height > 120 ? 26 : 14) * Math.min(1, len / 300);
+    var t = 'translate(' + Math.round(dx / len * reach) + 'px,' + Math.round(dy / len * reach) + 'px)';
+    pupils.forEach(function (p) { p.style.transform = t; });
+  }
+  window.addEventListener('pointermove', function (e) {
+    px = e.clientX; py = e.clientY;
+    if (!pending) { pending = true; requestAnimationFrame(look); }
+  });
+
+  // Contact form: opens the visitor's email app, pre-filled
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var subject = 'Hello from ' + f.elements.name.value;
+    var body = 'Hi Rohit,\n\n\n— ' + f.elements.name.value + ' (' + f.elements.email.value + ')';
+    document.getElementById('form-status').textContent =
+      'Opening your email app… If nothing opens, write to rohit.patil211297@gmail.com directly.';
+    window.location.href = 'mailto:rohit.patil211297@gmail.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
