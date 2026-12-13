@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237B5CF0'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:#ffffff}
@@ -184,7 +185,7 @@ section[id],#panel-hiring>section>div,#panel-engineer>section>div{scroll-margin-
         <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #595959">RPatil_Resume.pdf · updated 12th November 2026</span>
           <a href="RPatil_Resume.pdf" download style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #7B5CF0; color: #ffffff; border-radius: 999px; text-decoration: none; font-weight: 700; letter-spacing: 0.08em; font-size: 15px">DOWNLOAD RESUME ↓</a>
-          <a href="#contact" style="font-size: 16px; font-weight: 600">Book a quick call →</a>
+          <a href="https://calendly.com/rohit-patil211297/coffee-chat" id="book-call" target="_blank" rel="noopener" style="font-size: 16px; font-weight: 600">Book a quick call →</a>
         </div>
       </div>
     </section>
@@ -319,7 +320,7 @@ section[id],#panel-hiring>section>div,#panel-engineer>section>div{scroll-margin-
       <form id="contact-form" style="width: 100%; max-width: 760px; display: flex; flex-wrap: wrap; gap: 12px">
         <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">NAME<input type="text" name="name" required autocomplete="name" style="min-height: 52px; border: 2px solid #111111; border-radius: 999px; padding: 0 20px; font-size: 16px; font-family: inherit"></label>
         <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">EMAIL<input type="email" name="email" required autocomplete="email" style="min-height: 52px; border: 2px solid #111111; border-radius: 999px; padding: 0 20px; font-size: 16px; font-family: inherit"></label>
-        <button type="submit" style="flex: 0 0 auto; align-self: flex-end; min-height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: #111111; color: #ffffff; font-weight: 700; letter-spacing: 0.08em; font-size: 15px; font-family: inherit; cursor: pointer">SAY HELLO ↗</button>
+        <button type="submit" style="flex: 0 0 auto; align-self: flex-end; min-height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: #111111; color: #ffffff; font-weight: 700; letter-spacing: 0.08em; font-size: 15px; font-family: inherit; cursor: pointer">BOOK A CALL ↗</button>
       </form>
       <p id="form-status" role="status" style="margin: 0; min-height: 1.4em; font-size: 15px; color: #595959"></p>
       <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em">
@@ -330,6 +331,7 @@ section[id],#panel-hiring>section>div,#panel-engineer>section>div{scroll-margin-
     </div>
   </section>
 </div>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
 (function () {
   // Hiring / engineer toggle
@@ -438,16 +440,28 @@ section[id],#panel-hiring>section>div,#panel-engineer>section>div{scroll-margin-
     if (!pending) { pending = true; requestAnimationFrame(look); }
   });
 
-  // Contact form: opens the visitor's email app, pre-filled
+  // Calendly: the contact form and "Book a quick call" open the booking pop-up
+  var CAL_URL = 'https://calendly.com/rohit-patil211297/coffee-chat';
+  function openCalendly(name, email) {
+    if (window.Calendly && Calendly.initPopupWidget) {
+      Calendly.initPopupWidget({ url: CAL_URL, prefill: { name: name || '', email: email || '' } });
+      return true;
+    }
+    return false;
+  }
+  document.getElementById('book-call').addEventListener('click', function (e) {
+    if (openCalendly()) e.preventDefault(); // otherwise the link opens Calendly in a new tab
+  });
   document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target;
-    var subject = 'Hello from ' + f.elements.name.value;
-    var body = 'Hi Rohit,\n\n\n— ' + f.elements.name.value + ' (' + f.elements.email.value + ')';
+    var name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
     document.getElementById('form-status').textContent =
-      'Opening your email app… If nothing opens, write to rohit.patil211297@gmail.com directly.';
-    window.location.href = 'mailto:rohit.patil211297@gmail.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      'Opening Calendly… If it doesn\u2019t open, email rohit.patil211297@gmail.com.';
+    if (!openCalendly(name, email)) {
+      window.open(CAL_URL + '?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email),
+                  '_blank', 'noopener');
+    }
   });
 })();
 </script>
