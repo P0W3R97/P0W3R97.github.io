@@ -13,7 +13,7 @@
 html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:#ffffff}
 a{color:#111111}a:hover{color:#5B3FD6}
-section[id]{scroll-margin-top:16px}
+section[id],#panel-hiring>section>div,#panel-engineer>section>div{scroll-margin-top:16px}
 .work-t tbody tr:last-child td,.work-t tbody tr:last-child th{border-bottom:0}
 .mode-btn{background:#ffffff;color:#111111}
 .mode-btn[aria-pressed="true"]{background:#111111;color:#ffffff}
@@ -337,14 +337,22 @@ section[id]{scroll-margin-top:16px}
   var btnE = document.getElementById('btn-engineer');
   var panH = document.getElementById('panel-hiring');
   var panE = document.getElementById('panel-engineer');
-  function setMode(hiring) {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setMode(hiring, scroll) {
     btnH.setAttribute('aria-pressed', String(hiring));
     btnE.setAttribute('aria-pressed', String(!hiring));
     panH.hidden = !hiring;
     panE.hidden = hiring;
+    if (scroll) {
+      // Bring the card that just switched into view
+      var card = (hiring ? panH : panE).querySelector('section > div');
+      // Center it, unless it's taller than the screen; then align its top
+      var fits = card.offsetHeight + 32 <= window.innerHeight;
+      card.scrollIntoView({ block: fits ? 'center' : 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
   }
-  btnH.addEventListener('click', function () { setMode(true); });
-  btnE.addEventListener('click', function () { setMode(false); });
+  btnH.addEventListener('click', function () { setMode(true, true); });
+  btnE.addEventListener('click', function () { setMode(false, true); });
 
   // Activity grid: live GitHub contributions, fetched on every page load
   var GH_USER = 'P0W3R97';
